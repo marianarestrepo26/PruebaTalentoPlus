@@ -1,0 +1,43 @@
+@page
+    @model TalentoPlus.Pages.Employees.IndexModel
+    @{
+    ViewData["Title"] = "Gestión de Empleados";
+}
+
+<h1>Gestión de Empleados</h1>
+
+    <p>
+    <a href="/Employees/Create" class="btn btn-primary">Crear Nuevo Empleado</a>
+    <a href="/Import" class="btn btn-secondary">Importar desde Excel</a>
+    </p>
+
+    <table class="table table-striped">
+    <thead>
+    <tr>
+    <th>Nombre Completo</th>
+    <th>Documento</th>
+    <th>Departamento</th>
+    <th>Cargo</th>
+    <th>Salario</th>
+    <th>Estado</th>
+    <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Employees)
+{
+    <tr>
+        <td>@item.FullName</td>
+        <td>@item.DocumentNumber</td>
+        <td>@item.DepartmentName</td>
+        <td>@item.JobTitleName</td>
+        <td>@item.Salary.ToString("C")</td>
+        <td>@(item.IsActive ? "Activo" : "Inactivo")</td>
+        <td>
+        <a href="/Employees/Edit?id=@item.Id" class="btn btn-sm btn-warning">Editar</a> |
+        <a href="/Employees/Delete?id=@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+        </td>
+        </tr>
+}
+</tbody>
+    </table>

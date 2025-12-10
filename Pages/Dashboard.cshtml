@@ -1,0 +1,54 @@
+@page
+@model TalentoPlus.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard RRHH";
+    Layout = "_Layout"; // Asegúrate de tener un _Layout.cshtml simple
+}
+
+<h1>Dashboard del Administrador</h1>
+
+<!-- 1. Tarjetas de Información -->
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white mb-3">
+            <div class="card-header">Total de Empleados</div>
+            <div class="card-body">
+                <h4 class="card-title">@Model.TotalEmployees</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark mb-3">
+            <div class="card-header">Empleados en Vacaciones</div>
+            <div class="card-body">
+                <h4 class="card-title">@Model.EmployeesOnVacation</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white mb-3">
+            <div class="card-header">Empleados en Tecnología</div>
+            <div class="card-body">
+                <h4 class="card-title">@Model.EmployeesInTech</h4> <!-- Ejemplo de tercera tarjeta -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Sección de Consulta con Inteligencia Artificial -->
+<div class="card mt-4">
+    <h5 class="card-header">Consultas con Inteligencia Artificial (Gemini)</h5>
+    <div class="card-body">
+        <form method="post" asp-page-handler="AiQuery">
+            <div class="form-group">
+                <label for="aiQuery">Escribe tu pregunta:</label>
+                <input type="text" id="aiQuery" name="AiQueryText" class="form-control" placeholder="Ej: ¿Cuántos auxiliares hay en la plataforma?" required>
+            </div>
+            <button type="submit" class="btn btn-info mt-2">Consultar</button>
+        </form>
+        <div class="mt-3">
+            <h6>Resultado de la Base de Datos:</h6>
+            <div class="alert alert-secondary">@Model.QueryResult</div>
+        </div>
+    </div>
+</div>

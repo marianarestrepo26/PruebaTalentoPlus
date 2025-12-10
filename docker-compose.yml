@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # 1. Servicio de Base de Datos PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: talentoplus_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      # Ejecutar el script SQL al iniciar (Asegúrate que el script esté en la raíz)
+      - ./TalentoPlus-Mari.sql:/docker-entrypoint-initdb.d/TalentoPlus-Mari.sql
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. Servicio Monolítico (Web App y API)
+  monolith:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: talentoplus
+    restart: always
+    environment:
+      # Cargar todas las variables del .env
+      DB_CONNECTION_STRING: Host=db;Port=${DB_PORT};Database=${DB_NAME};Username=${DB_USER};Password=${DB_PASSWORD};
+      JWT_KEY: ${JWT_KEY}
+      JWT_ISSUER: ${JWT_ISSUER}
+      JWT_AUDIENCE: ${JWT_AUDIENCE}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    ports:
+      - "5000:8080" # Un solo puerto para ambos
+    depends_on:
+      - db
+
+networks:
+  default:
+    name: talentoplus_network
